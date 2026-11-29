@@ -106,7 +106,7 @@ public class CharShiftChallenge {
     // (100, 10)         -> "100"
     // (255, 8)          -> "377"
     public static String toBase(int n, int base) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Integer.toString(n, base).toUpperCase();
     }
 
     // ==========================================================
