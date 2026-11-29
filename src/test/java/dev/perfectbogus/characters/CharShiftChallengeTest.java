@@ -357,6 +357,18 @@ class CharShiftChallengeTest {
         }
 
         @Test
+        void testBinarySimplified() {
+            assertEquals("1010", CharShiftChallenge.toBaseSimplified(10, 2));
+        }
+
+        @Test
+        void testHexadecimalWithLettersSimplified() {
+            assertEquals("FF", CharShiftChallenge.toBaseSimplified(255, 16));
+            assertEquals("A", CharShiftChallenge.toBaseSimplified(10, 16));
+            assertEquals("F", CharShiftChallenge.toBaseSimplified(15, 16));
+        }
+
+        @Test
         void testZero() {
             assertEquals("0", CharShiftChallenge.toBase(0, 2));
             assertEquals("0", CharShiftChallenge.toBase(0, 16));

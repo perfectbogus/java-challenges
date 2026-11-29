@@ -106,6 +106,18 @@ public class CharShiftChallenge {
     // (100, 10)         -> "100"
     // (255, 8)          -> "377"
     public static String toBase(int n, int base) {
+        StringBuilder sb = new StringBuilder();
+        while (n > 0) {
+            int digit = n % base;
+            char c = digit < 10 ?
+                    (char) ('0' + digit) :
+                    (char) ('A' + digit - 10);
+            sb.append(c);
+            n /= base;
+        }
+        return sb.toString();
+    }
+    public static String toBaseSimplified(int n, int base) {
         return Integer.toString(n, base).toUpperCase();
     }
 
@@ -121,7 +133,7 @@ public class CharShiftChallenge {
     // ("7FFFFFFF", 16)   -> 2147483647
     // ("377", 8)         -> 255
     public static int fromBase(String text, int base) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Integer.valueOf(text, base);
     }
 
     // ==========================================================
