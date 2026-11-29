@@ -117,6 +117,7 @@ public class CharShiftChallenge {
         }
         return sb.toString();
     }
+
     public static String toBaseSimplified(int n, int base) {
         return Integer.toString(n, base).toUpperCase();
     }
@@ -133,6 +134,18 @@ public class CharShiftChallenge {
     // ("7FFFFFFF", 16)   -> 2147483647
     // ("377", 8)         -> 255
     public static int fromBase(String text, int base) {
+        long value = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            int digit = c <= '9' ?
+                    c - '0' :
+                    c - 'A' + 10;
+            value = value * base + digit;
+        }
+        return (int) value;
+    }
+
+    public static int fromBaseSimplified(String text, int base) {
         return Integer.valueOf(text, base);
     }
 
