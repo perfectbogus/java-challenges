@@ -82,7 +82,16 @@ public class CharShiftChallenge {
     // "a1b2"    -> 3
     // ""        -> 0
     public static int letterSum(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int count = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                count += c - 'a' + 1;
+            } else if (c >= 'A' && c <= 'Z') {
+                count += c - 'A' + 1;
+            }
+        }
+        return count;
     }
 
     // ==========================================================
