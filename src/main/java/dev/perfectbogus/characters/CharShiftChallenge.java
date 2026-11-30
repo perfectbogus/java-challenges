@@ -180,7 +180,18 @@ public class CharShiftChallenge {
     // "123"             -> "123"
     // ""                -> ""
     public static String atbash(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                sb.append((char) ('a' + 'z' - c));
+            } else if (c >= 'A' && c <= 'Z') {
+                sb.append((char) ('A' + 'Z' - c));
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 
     // ==========================================================
