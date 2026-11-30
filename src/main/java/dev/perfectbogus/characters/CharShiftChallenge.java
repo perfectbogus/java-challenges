@@ -161,7 +161,12 @@ public class CharShiftChallenge {
     // "a"       -> "a"
     // ""        -> ""
     public static String shiftByPosition(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = (char) ('a' + (text.charAt(i) - 'a' + i) % 26);
+            sb.append(c);
+        }
+        return sb.toString();
     }
 
     // ==========================================================
