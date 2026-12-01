@@ -226,7 +226,12 @@ public class CharShiftChallenge {
     // "yz{"    -> true
     // "aab"    -> false
     public static boolean isConsecutive(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (int i = 1; i < text.length(); i++) {
+            if (text.charAt(i) != text.charAt(i - 1) + 1) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // ==========================================================
