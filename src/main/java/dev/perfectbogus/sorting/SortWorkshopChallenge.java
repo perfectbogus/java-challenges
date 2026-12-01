@@ -38,7 +38,9 @@ public class SortWorkshopChallenge {
     //          -> eraser, pen, ruler, notebook
     // ---------------------------------------------------------------
     public static List<ShopItem> sortByPriceThenName(List<ShopItem> items) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return items.stream()
+                .sorted(Comparator.comparing(ShopItem::priceCents).thenComparing(ShopItem::name))
+                .toList();
     }
 
     // ---------------------------------------------------------------
