@@ -271,7 +271,11 @@ public class CharShiftChallenge {
     // "ZZ"   -> 702
     // "AAA"  -> 703
     public static int columnNumber(String name) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        long number = 0;
+        for (int i = 0; i < name.length(); i++) {
+            number = number * 26 + (name.charAt(i) - 'A' + 1);
+        }
+        return (int) number;
     }
 
     // ==========================================================
