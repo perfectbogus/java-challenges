@@ -2,6 +2,7 @@ package dev.perfectbogus.sorting;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 record ShopItem(String name, String category, int priceCents, int stock) {}
 
@@ -51,7 +52,9 @@ public class SortWorkshopChallenge {
     // Example: a(LOW), b(HIGH), c(MEDIUM), d(HIGH) -> b, d, c, a
     // ---------------------------------------------------------------
     public static List<WorkTask> sortByLevelDescending(List<WorkTask> tasks) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tasks.stream()
+                .sorted(Comparator.comparing(WorkTask::level, Comparator.reverseOrder()))
+                .toList();
     }
 
     // ---------------------------------------------------------------
