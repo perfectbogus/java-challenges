@@ -145,7 +145,10 @@ public class SortWorkshopChallenge {
     // Example: {5}, {1,2,3}, {1,2}, {1,1,9}, {0}  -> {0}, {5}, {1,2}, {1,1,9}, {1,2,3}
     // ---------------------------------------------------------------
     public static List<int[]> sortArrays(List<int[]> arrays) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return arrays.stream()
+                .sorted(Comparator.comparingInt((int[] row) -> row.length)
+                        .thenComparing(Arrays::compare))
+                .toList();
     }
 
     // ---------------------------------------------------------------
