@@ -292,7 +292,12 @@ public class CharShiftChallenge {
     // ("lemon", "lemon") -> "wiyca"
     // ("", "key")        -> ""
     public static String vigenere(String text, String key) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            int move = key.charAt(i % key.length()) - 'a';
+            sb.append((char) ('a' + (text.charAt(i) - 'a' + move) % 26));
+        }
+        return sb.toString();
     }
 
     // ==========================================================
