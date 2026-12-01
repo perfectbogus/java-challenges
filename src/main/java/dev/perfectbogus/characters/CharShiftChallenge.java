@@ -249,7 +249,13 @@ public class CharShiftChallenge {
     // 702  -> "ZZ"
     // 703  -> "AAA"
     public static String columnName(int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        while (n > 0) {
+            n--;
+            sb.append((char) ('A' + n % 26));
+            n /= 26;
+        }
+        return sb.reverse().toString();
     }
 
     // ==========================================================
