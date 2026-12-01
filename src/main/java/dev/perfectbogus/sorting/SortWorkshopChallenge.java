@@ -69,7 +69,13 @@ public class SortWorkshopChallenge {
     //          e(DOING,HIGH), f(TODO,HIGH)  -> e, b, d, f, a, c
     // ---------------------------------------------------------------
     public static List<WorkTask> sortByStatusThenLevel(List<WorkTask> tasks) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Map<WorkStatus, Integer> map = Map.of(WorkStatus.DOING, 0, WorkStatus.TODO, 1, WorkStatus.DONE, 2);
+        Comparator<WorkTask> byStatus = Comparator.comparingInt(w -> map.get(w.status()));
+        Comparator<WorkTask> byLevel = Comparator.comparing(WorkTask::level, Comparator.reverseOrder());
+        Comparator<WorkTask> byName = Comparator.comparing(WorkTask::name);
+         return tasks.stream()
+                 .sorted(byStatus.thenComparing(byLevel).thenComparing(byName))
+                 .toList();
     }
 
     // ---------------------------------------------------------------
