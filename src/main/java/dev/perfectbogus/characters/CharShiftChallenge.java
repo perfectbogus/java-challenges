@@ -206,7 +206,11 @@ public class CharShiftChallenge {
     // ('0', '9')   -> "0123456789"
     // ('Y', 'b')   -> "YZ[\]^_`ab"
     public static String lettersBetween(char from, char to) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = from; i <= to; i++) {
+            sb.append((char)i);
+        }
+        return sb.toString();
     }
 
     // ==========================================================
