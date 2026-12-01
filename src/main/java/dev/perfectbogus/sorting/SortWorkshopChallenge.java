@@ -1,9 +1,6 @@
 package dev.perfectbogus.sorting;
 
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -131,7 +128,10 @@ public class SortWorkshopChallenge {
     // Example: {{5,6},{1,9},{1,3},{2,2}} -> {{1,3},{1,9},{2,2},{5,6}}
     // ---------------------------------------------------------------
     public static int[][] sortIntervals(int[][] intervals) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Arrays.stream(intervals)
+                .sorted(Comparator.comparingInt((int[] row) -> row[0])
+                        .thenComparingInt(row -> row[1]))
+                .toArray(int[][]::new);
     }
 
     // ---------------------------------------------------------------
