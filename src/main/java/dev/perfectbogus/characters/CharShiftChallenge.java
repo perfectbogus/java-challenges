@@ -341,6 +341,15 @@ public class CharShiftChallenge {
     // "éa"     -> "éA"
     // ""            -> ""
     public static String toUpper(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                sb.append((char) (c - ('a' - 'A')));
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 }
