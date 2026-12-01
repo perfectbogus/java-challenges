@@ -314,7 +314,19 @@ public class CharShiftChallenge {
     // ("a", "aa")      -> false
     // ("", "")         -> true
     public static boolean isShiftOf(String a, String b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (a.length() != b.length()) {
+            return false;
+        }
+        if (a.isEmpty()) {
+            return true;
+        }
+        int move = (b.charAt(0) - a.charAt(0) + 26) % 26;
+        for (int i = 0; i < a.length(); i++) {
+            if ((a.charAt(i) - 'a' + move) % 26 != b.charAt(i) - 'a') {
+                return false;
+            }
+        }
+        return true;
     }
 
     // ==========================================================
