@@ -93,7 +93,12 @@ public class SortWorkshopChallenge {
     //          and D scored more goals  -> C, B, D, A
     // ---------------------------------------------------------------
     public static List<LeagueTeam> leagueTable(List<LeagueTeam> teams) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return teams.stream()
+                .sorted(Comparator.comparing(LeagueTeam::points, Comparator.reverseOrder())
+                        .thenComparing(l -> l.goalsFor() - l.goalsAgainst(), Comparator.reverseOrder())
+                        .thenComparing(LeagueTeam::goalsFor, Comparator.reverseOrder())
+                        .thenComparing(LeagueTeam::name))
+                .toList();
     }
 
     // ---------------------------------------------------------------
