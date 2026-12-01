@@ -1,8 +1,11 @@
 package dev.perfectbogus.sorting;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 record ShopItem(String name, String category, int priceCents, int stock) {}
 
@@ -112,7 +115,11 @@ public class SortWorkshopChallenge {
     //          -> (1,1), (-3,-4), (0,5), (3,4)
     // ---------------------------------------------------------------
     public static List<GridPoint> sortPointsByDistance(List<GridPoint> points) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return points.stream()
+                .sorted(Comparator.<GridPoint>comparingLong( point -> (long) point.x() * point.x() + (long) point.y() * point.y())
+                        .thenComparingInt(GridPoint::x)
+                        .thenComparingInt(GridPoint::y))
+                .toList();
     }
 
     // ---------------------------------------------------------------
