@@ -161,7 +161,16 @@ public class SortWorkshopChallenge {
     // Example: [3,4], [7], [1,1,1], [], [-2]  -> [-2], [], [1,1,1], [7], [3,4]
     // ---------------------------------------------------------------
     public static List<List<Integer>> sortListsBySum(List<List<Integer>> lists) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Map<List<Integer>, Long> map = lists.stream().collect(Collectors.toMap(
+                Function.identity(),
+                l -> l.stream().mapToLong(Integer::longValue).sum(),
+                (existing, incoming) -> existing,
+                IdentityHashMap::new
+        ));
+
+        return lists.stream()
+                .sorted(Comparator.comparing((List<Integer> list) -> map.get(list)).thenComparing(List::size))
+                .toList();
     }
 
     // ---------------------------------------------------------------
