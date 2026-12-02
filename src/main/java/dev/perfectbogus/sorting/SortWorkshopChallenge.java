@@ -298,7 +298,11 @@ public class SortWorkshopChallenge {
     //          -> c, b, d, a
     // ---------------------------------------------------------------
     public static List<LibraryBook> sortBooks(List<LibraryBook> books) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return books.stream()
+                .sorted(Comparator.comparing(LibraryBook::author, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(LibraryBook::year, Comparator.reverseOrder())
+                        .thenComparing(LibraryBook::title))
+                .toList();
     }
 
     // ---------------------------------------------------------------
