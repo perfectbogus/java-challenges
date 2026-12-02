@@ -184,7 +184,9 @@ public class SortWorkshopChallenge {
     //          [-1,-2,-3,1,2], k=3   -> [-3,-2,1,-1,2]
     // ---------------------------------------------------------------
     public static List<Integer> sortByRemainder(List<Integer> numbers, int k) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return numbers.stream()
+                .sorted(Comparator.comparing((Integer i) -> Math.floorMod(i, k)).thenComparingInt(i -> i))
+                .toList();
     }
 
     // ---------------------------------------------------------------
