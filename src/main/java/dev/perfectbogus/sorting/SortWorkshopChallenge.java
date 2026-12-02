@@ -317,6 +317,11 @@ public class SortWorkshopChallenge {
     //          comparators [by length, reverse text order] -> [d, a, cc, bb]
     // ---------------------------------------------------------------
     public static List<String> sortByComparators(List<String> words, List<Comparator<String>> comparators) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (comparators.isEmpty()) return new ArrayList<>(words);
+        Comparator<String> all = comparators.get(0);
+        for (int i = 1; i < comparators.size(); i++) {
+            all = all.thenComparing(comparators.get(i));
+        }
+        return words.stream().sorted(all).toList();
     }
 }
