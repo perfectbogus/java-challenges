@@ -230,7 +230,16 @@ public class SortWorkshopChallenge {
     //          -> furniture, office, toys
     // ---------------------------------------------------------------
     public static List<String> categoriesByTotalValue(List<ShopItem> items) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Map<String, Long> map = items.stream().collect(Collectors.groupingBy(
+                ShopItem::category,
+                Collectors.summingLong(i -> (long) i.priceCents() * i.stock())
+        ));
+        Comparator<Map.Entry<String, Long>> byValueDesc = Map.Entry.<String, Long>comparingByValue().reversed();
+        Comparator<Map.Entry<String, Long>> byKey = Map.Entry.comparingByKey();
+        return map.entrySet().stream()
+                .sorted(byValueDesc.thenComparing(byKey))
+                .map(entry -> entry.getKey())
+                .toList();
     }
 
     // ---------------------------------------------------------------
