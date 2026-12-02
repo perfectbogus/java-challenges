@@ -280,7 +280,10 @@ public class SortWorkshopChallenge {
     //          d(stock 7, price 10) -> c
     // ---------------------------------------------------------------
     public static ShopItem mostStocked(List<ShopItem> items) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return items.stream()
+                .max(Comparator.comparingInt(ShopItem::stock)
+                        .thenComparing(Comparator.comparingInt(ShopItem::priceCents).reversed()))
+                .get();
     }
 
     // ---------------------------------------------------------------
