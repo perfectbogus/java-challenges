@@ -2,6 +2,8 @@ package dev.perfectbogus.sorting;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 record ShopItem(String name, String category, int priceCents, int stock) {}
@@ -199,7 +201,21 @@ public class SortWorkshopChallenge {
     // Example: item10, item2, item1, item, abc5 -> abc5, item, item1, item2, item10
     // ---------------------------------------------------------------
     public static List<String> naturalSort(List<String> names) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return names.stream()
+                .sorted(Comparator.comparing((String s) -> letters(s))
+                        .thenComparing(s -> number(s)))
+                .toList();
+    }
+
+    private static String letters(String s) {
+        int i = 0;
+        while (i < s.length() && !Character.isDigit(s.charAt(i))) i++;
+        return s.substring(0, i);
+    }
+
+    private static int number(String s) {
+        int start = letters(s).length();
+        return start == s.length() ? -1 : Integer.parseInt(s.substring(start));
     }
 
     // ---------------------------------------------------------------
