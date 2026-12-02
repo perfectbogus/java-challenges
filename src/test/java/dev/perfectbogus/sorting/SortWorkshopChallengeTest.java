@@ -1263,6 +1263,20 @@ class SortWorkshopChallengeTest {
         }
 
         @Test
+        void testNameAscendingExtended() {
+            List<ShopItem> items = list(cherry, apple, banana);
+            items.sort(SortWorkshopChallenge.byFieldExtended("name", true));
+            assertEquals(list(apple, banana, cherry), items);
+        }
+
+        @Test
+        void testNameDescendingExtended() {
+            List<ShopItem> items = list(cherry, apple, banana);
+            items.sort(SortWorkshopChallenge.byFieldExtended("name", false));
+            assertEquals(list(cherry, banana, apple), items);
+        }
+
+        @Test
         void testPriceAscending() {
             List<ShopItem> items = list(apple, banana, cherry);
             items.sort(SortWorkshopChallenge.byField("price", true));

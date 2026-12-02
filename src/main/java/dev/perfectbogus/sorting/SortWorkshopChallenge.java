@@ -252,6 +252,16 @@ public class SortWorkshopChallenge {
     // Example: byField("price", false).compare(itemWithPrice10, itemWithPrice5) < 0
     // ---------------------------------------------------------------
     public static Comparator<ShopItem> byField(String field, boolean ascending) {
+        Comparator<ShopItem> comparator = switch (field) {
+            case "name" -> Comparator.comparing(ShopItem::name);
+            case "price" -> Comparator.comparingInt(ShopItem::priceCents);
+            case "stock" -> Comparator.comparingInt(ShopItem::stock);
+            default -> throw new IllegalArgumentException("Unknown field: " + field);
+        };
+        return ascending ? comparator : comparator.reversed();
+    }
+
+    public static Comparator<ShopItem> byFieldExtended(String field, boolean ascending) {
         return switch(field) {
             case "name" -> ascending ? Comparator.comparing(ShopItem::name) : Comparator.comparing(ShopItem::name, Comparator.reverseOrder());
             case "price" -> ascending ? Comparator.comparing(ShopItem::priceCents) : Comparator.comparing(ShopItem::priceCents, Comparator.reverseOrder());
