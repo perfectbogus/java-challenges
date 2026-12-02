@@ -252,7 +252,12 @@ public class SortWorkshopChallenge {
     // Example: byField("price", false).compare(itemWithPrice10, itemWithPrice5) < 0
     // ---------------------------------------------------------------
     public static Comparator<ShopItem> byField(String field, boolean ascending) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return switch(field) {
+            case "name" -> ascending ? Comparator.comparing(ShopItem::name) : Comparator.comparing(ShopItem::name, Comparator.reverseOrder());
+            case "price" -> ascending ? Comparator.comparing(ShopItem::priceCents) : Comparator.comparing(ShopItem::priceCents, Comparator.reverseOrder());
+            case "stock" -> ascending ? Comparator.comparing(ShopItem::stock) : Comparator.comparing(ShopItem::stock, Comparator.reverseOrder());
+            default -> throw new IllegalArgumentException("Unknown field: " + field);
+        };
     }
 
     // ---------------------------------------------------------------
