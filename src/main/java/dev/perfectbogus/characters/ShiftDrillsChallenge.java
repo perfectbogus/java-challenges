@@ -20,8 +20,23 @@ public class ShiftDrillsChallenge {
     // Example: ("Hello, World!", 3) -> "Khoor, Zruog!"
     //          ("abc", -1)          -> "zab"
     // ---------------------------------------------------------------
+    private static final int N_LETTERS = 26;
     public static String caesar(String text, int shift) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int move = Math.floorMod(shift, N_LETTERS);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++){
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                char shifted = (char) ('a' + ((c - 'a' + move) % 26));
+                 sb.append(shifted);
+            } else if (c >= 'A' && c <= 'Z'){
+                char shifted = (char) ('A' + ((c - 'A' + move) % 26));
+                sb.append(shifted);
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
