@@ -318,6 +318,13 @@ public class SortWorkshopChallenge {
     // ---------------------------------------------------------------
     public static List<String> sortByComparators(List<String> words, List<Comparator<String>> comparators) {
         if (comparators.isEmpty()) return new ArrayList<>(words);
+        Comparator<String> all = (a, b) -> 0;
+        for (Comparator<String> c : comparators) all = all.thenComparing(c);
+        return words.stream().sorted(all).toList();
+    }
+
+    public static List<String> sortByComparatorsExtended(List<String> words, List<Comparator<String>> comparators) {
+        if (comparators.isEmpty()) return new ArrayList<>(words);
         Comparator<String> all = comparators.get(0);
         for (int i = 1; i < comparators.size(); i++) {
             all = all.thenComparing(comparators.get(i));
