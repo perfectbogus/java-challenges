@@ -48,7 +48,14 @@ public class ShiftDrillsChallenge {
     //          ("019", -1) -> "908"
     // ---------------------------------------------------------------
     public static String shiftDigits(String digits, int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int move = Math.floorMod(n, 10);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < digits.length(); i++) {
+            char digit = digits.charAt(i);
+            char shifted = (char)('0' + ((digit - '0' + move) % 10));
+            sb.append(shifted);
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
