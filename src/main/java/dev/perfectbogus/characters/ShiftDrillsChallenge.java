@@ -68,8 +68,8 @@ public class ShiftDrillsChallenge {
     //          "a-Z!"  -> "1 26"
     // ---------------------------------------------------------------
     public static String alphabetPositions(String text) {
-        if (text.isEmpty()) return "";
         StringBuilder sb = new StringBuilder();
+
         for (int i = 0; i < text.length(); i++) {
             int value = transform(text.charAt(i));
             if (value != -1) {
@@ -78,7 +78,7 @@ public class ShiftDrillsChallenge {
         }
 
         if (!sb.isEmpty()) {
-            sb.deleteCharAt(sb.length() - 1);
+            sb.setLength(sb.length() - 1);
         }
 
         return sb.toString();
