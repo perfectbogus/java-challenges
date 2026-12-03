@@ -1,0 +1,215 @@
+package dev.perfectbogus.characters;
+
+/**
+ * 15 easy challenges about shifting characters with arithmetic.
+ *
+ * General rules:
+ *  - Do the work with char arithmetic (c - 'a', (char) ('a' + n), c - '0', ...).
+ *  - Shifts can be negative or huge (any int), so wrap around carefully.
+ *  - Strings can be big (up to 1,000,000 characters), so do not use += on a String inside a loop.
+ *  - Never modify the arguments (strings are immutable anyway, arrays are yours to keep intact).
+ */
+public class ShiftDrillsChallenge {
+
+    // ---------------------------------------------------------------
+    // Challenge 1: caesar
+    // Shift every letter by `shift` places in the alphabet, wrapping around
+    // (z + 1 = a). Keep upper/lower case. Other characters stay the same.
+    // The shift can be negative, and can be any int (even Integer.MAX_VALUE).
+    //
+    // Example: ("Hello, World!", 3) -> "Khoor, Zruog!"
+    //          ("abc", -1)          -> "zab"
+    // ---------------------------------------------------------------
+    public static String caesar(String text, int shift) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 2: shiftDigits
+    // The text only has digits. Add n to every digit, wrapping around after 9
+    // (9 + 1 = 0). n can be negative or any int.
+    //
+    // Example: ("1290", 3) -> "4523"
+    //          ("019", -1) -> "908"
+    // ---------------------------------------------------------------
+    public static String shiftDigits(String digits, int n) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 3: alphabetPositions
+    // Replace every letter (upper or lower case) by its position in the
+    // alphabet (a = 1 ... z = 26). Join the numbers with one space.
+    // Everything that is not a letter is ignored. No letters -> "".
+    //
+    // Example: "Hello" -> "8 5 12 12 15"
+    //          "a-Z!"  -> "1 26"
+    // ---------------------------------------------------------------
+    public static String alphabetPositions(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 4: fromPositions
+    // The opposite of challenge 3: the text has numbers from 1 to 26
+    // separated by single spaces. Return the lowercase letters.
+    // Empty text -> "".
+    //
+    // Example: "8 5 12 12 15" -> "hello"
+    // ---------------------------------------------------------------
+    public static String fromPositions(String codes) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 5: incrementNumber
+    // The text is a non-negative whole number (digits only, no leading zeros
+    // except for "0" itself). Return that number plus one, as text.
+    // The number can have 100,000 digits: do NOT convert it to int/long/BigInteger.
+    //
+    // Example: "1299" -> "1300"
+    //          "999"  -> "1000"
+    //          "0"    -> "1"
+    // ---------------------------------------------------------------
+    public static String incrementNumber(String number) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 6: addNumbers
+    // Both texts are non-negative whole numbers (digits only, no leading zeros
+    // except for "0" itself). Return their sum as text, without leading zeros.
+    // They can have 100,000 digits: do NOT convert them to int/long/BigInteger.
+    //
+    // Example: ("999", "1")   -> "1000"
+    //          ("58", "7")    -> "65"
+    //          ("0", "0")     -> "0"
+    // ---------------------------------------------------------------
+    public static String addNumbers(String a, String b) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 7: stepsBetween
+    // Both characters are lowercase letters. Return how many steps forward
+    // you need to go from `from` to reach `to`, wrapping around after z.
+    // The answer is between 0 and 25.
+    //
+    // Example: ('a', 'd') -> 3
+    //          ('x', 'b') -> 4
+    //          ('d', 'a') -> 23
+    //          ('c', 'c') -> 0
+    // ---------------------------------------------------------------
+    public static int stepsBetween(char from, char to) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 8: letterCounts
+    // Return an int array of length 26: position 0 counts the 'a's,
+    // position 1 the 'b's ... position 25 the 'z's. Only lowercase letters
+    // a-z are counted: ignore everything else (including uppercase letters).
+    //
+    // Example: "banana" -> index 0 (a) = 3, index 1 (b) = 1, index 13 (n) = 2,
+    //          all the other positions are 0
+    //          "aA!" -> only index 0 is 1 (the uppercase A is ignored)
+    // ---------------------------------------------------------------
+    public static int[] letterCounts(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 9: sortLetters
+    // The text only has lowercase letters. Return its letters in alphabetical
+    // order. It can have 1,000,000 letters (hint: you do not need a normal sort).
+    //
+    // Example: "banana" -> "aaabnn"
+    //          ""       -> ""
+    // ---------------------------------------------------------------
+    public static String sortLetters(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 10: isPangram
+    // Return true if the text contains every letter from a to z at least once,
+    // ignoring upper/lower case. Other characters are ignored.
+    //
+    // Example: "The quick brown fox jumps over the lazy dog" -> true
+    //          "Hello world"                                  -> false
+    // ---------------------------------------------------------------
+    public static boolean isPangram(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 11: circularDistance
+    // Both texts have the same length and only lowercase letters. The distance
+    // between two letters is the shortest way around the alphabet circle
+    // (a and z are neighbours, so their distance is 1). Return the sum of the
+    // distances of the letters that are in the same position.
+    //
+    // Example: ("abc", "abc") -> 0
+    //          ("a", "z")     -> 1
+    //          ("az", "za")   -> 2
+    //          ("abc", "xyz") -> 9
+    // ---------------------------------------------------------------
+    public static int circularDistance(String a, String b) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 12: lettersFrom
+    // `start` is a letter (upper or lower case). Return `count` consecutive
+    // letters beginning with it, wrapping from z back to a (or Z back to A).
+    // The case of `start` is kept. count can be 0 or up to 1,000,000.
+    //
+    // Example: ('x', 5) -> "xyzab"
+    //          ('Y', 4) -> "YZAB"
+    //          ('m', 0) -> ""
+    // ---------------------------------------------------------------
+    public static String lettersFrom(char start, int count) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 13: shiftWordsByLength
+    // The text has lowercase words separated by single spaces (it can be
+    // empty). Shift every letter of a word forward by the LENGTH of that
+    // word, wrapping around after z. Spaces stay.
+    //
+    // Example: "abc de" -> "def fg"
+    //          "xyz"    -> "abc"
+    //          "a b"    -> "b c"
+    // ---------------------------------------------------------------
+    public static String shiftWordsByLength(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 14: nextConsonants
+    // The text only has lowercase letters. Replace every letter by the next
+    // CONSONANT after it in the alphabet (vowels are a, e, i, o, u),
+    // wrapping around after z. The letter itself never counts as "next".
+    //
+    // Example: "abcdz" -> "bcdfb"
+    //          "aeiou" -> "bfjpv"
+    //          "xyz"   -> "yzb"
+    // ---------------------------------------------------------------
+    public static String nextConsonants(String text) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    // ---------------------------------------------------------------
+    // Challenge 15: shiftAll
+    // Shift by n: lowercase letters inside a-z, uppercase letters inside A-Z
+    // (case kept), digits inside 0-9. Each group wraps around by itself.
+    // Everything else stays the same. n can be negative or any int.
+    //
+    // Example: ("Az9!", 1)   -> "Ba0!"
+    //          ("a1 B2", -1) -> "z0 A1"
+    // ---------------------------------------------------------------
+    public static String shiftAll(String text, int n) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+}
