@@ -27,10 +27,10 @@ public class ShiftDrillsChallenge {
         for (int i = 0; i < text.length(); i++){
             char c = text.charAt(i);
             if (c >= 'a' && c <= 'z') {
-                char shifted = (char) ('a' + ((c - 'a' + move) % 26));
+                char shifted = (char) ('a' + ((c - 'a' + move) % N_LETTERS));
                  sb.append(shifted);
             } else if (c >= 'A' && c <= 'Z'){
-                char shifted = (char) ('A' + ((c - 'A' + move) % 26));
+                char shifted = (char) ('A' + ((c - 'A' + move) % N_LETTERS));
                 sb.append(shifted);
             } else {
                 sb.append(c);
@@ -61,7 +61,30 @@ public class ShiftDrillsChallenge {
     //          "a-Z!"  -> "1 26"
     // ---------------------------------------------------------------
     public static String alphabetPositions(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (text.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            int value = transform(text.charAt(i));
+            if (value != -1) {
+                sb.append(value).append(" ");
+            }
+        }
+
+        if (!sb.isEmpty()) {
+            sb.deleteCharAt(sb.length() - 1);
+        }
+
+        return sb.toString();
+    }
+
+    private static int transform(char c) {
+        if (c >= 'a' && c <= 'z') {
+            return (int) c - 'a' + 1;
+        } else if (c >= 'A' && c <= 'Z') {
+            return (int) c - 'A' + 1;
+        } else {
+            return -1;
+        }
     }
 
     // ---------------------------------------------------------------
