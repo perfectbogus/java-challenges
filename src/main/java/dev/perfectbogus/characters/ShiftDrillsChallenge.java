@@ -141,7 +141,6 @@ public class ShiftDrillsChallenge {
         boolean plus = true;
         StringBuilder sb = new StringBuilder();
         for (int i = number.length() - 1; i >= 0; i--) {
-            char c = number.charAt(i);
             int value = number.charAt(i) - '0';
             if (plus) {
                 value += 1;
@@ -169,7 +168,18 @@ public class ShiftDrillsChallenge {
     //          ("0", "0")     -> "0"
     // ---------------------------------------------------------------
     public static String addNumbers(String a, String b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        int i = a.length() - 1;
+        int j = b.length() - 1;
+        int carry = 0;
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int sum = carry;
+            if (i >= 0) sum += a.charAt(i--) - '0';
+            if (j >= 0) sum += b.charAt(j--) - '0';
+            sb.append((char)('0' + sum % 10));
+            carry = sum / 10;
+        }
+        return sb.reverse().toString();
     }
 
     // ---------------------------------------------------------------
