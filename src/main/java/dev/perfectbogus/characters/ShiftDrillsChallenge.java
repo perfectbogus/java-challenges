@@ -209,7 +209,9 @@ public class ShiftDrillsChallenge {
     //          ('c', 'c') -> 0
     // ---------------------------------------------------------------
     public static int stepsBetween(char from, char to) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int f = from - 'a';
+        int t = to - 'a';
+        return Math.floorMod(t - f, 26);
     }
 
     // ---------------------------------------------------------------
