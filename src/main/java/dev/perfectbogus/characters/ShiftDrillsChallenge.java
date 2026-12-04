@@ -1,5 +1,7 @@
 package dev.perfectbogus.characters;
 
+import java.util.Arrays;
+
 /**
  * 15 easy challenges about shifting characters with arithmetic.
  *
@@ -103,7 +105,14 @@ public class ShiftDrillsChallenge {
     // Example: "8 5 12 12 15" -> "hello"
     // ---------------------------------------------------------------
     public static String fromPositions(String codes) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (codes.isEmpty()) return "";
+        String[] parts = codes.split(" ");
+        StringBuilder sb = new StringBuilder();
+        for (String s : parts) {
+            int i = Integer.parseInt(s);
+            sb.append((char)('a' + i - 1));
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
