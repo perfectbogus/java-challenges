@@ -126,7 +126,24 @@ public class ShiftDrillsChallenge {
     //          "0"    -> "1"
     // ---------------------------------------------------------------
     public static String incrementNumber(String number) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        boolean plus = true;
+        StringBuilder sb = new StringBuilder();
+        for (int i = number.length() - 1; i >= 0; i--) {
+            char c = number.charAt(i);
+            int value = number.charAt(i) - '0';
+            if (plus) {
+                value += 1;
+            }
+            if (value > 9) {
+                sb.append(0);
+                plus = true;
+            } else {
+                sb.append(value);
+                plus = false;
+            }
+        }
+        if (plus) sb.append(1);
+        return sb.reverse().toString();
     }
 
     // ---------------------------------------------------------------
