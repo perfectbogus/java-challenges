@@ -364,6 +364,19 @@ class ShiftDrillsChallengeTest {
         }
 
         @Test
+        void testExamplesExtended() {
+            assertEquals("1300", ShiftDrillsChallenge.incrementNumberExtended("1299"));
+            assertEquals("1000", ShiftDrillsChallenge.incrementNumberExtended("999"));
+            assertEquals("1", ShiftDrillsChallenge.incrementNumberExtended("0"));
+        }
+
+        @Test
+        void testNoCarryExtended() {
+            assertEquals("124", ShiftDrillsChallenge.incrementNumberExtended("123"));
+            assertEquals("2", ShiftDrillsChallenge.incrementNumberExtended("1"));
+        }
+
+        @Test
         void testSingleDigits() {
             for (int d = 0; d < 9; d++) {
                 assertEquals(String.valueOf(d + 1), ShiftDrillsChallenge.incrementNumber(String.valueOf(d)));

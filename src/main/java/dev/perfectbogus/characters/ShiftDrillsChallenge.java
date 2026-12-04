@@ -126,6 +126,18 @@ public class ShiftDrillsChallenge {
     //          "0"    -> "1"
     // ---------------------------------------------------------------
     public static String incrementNumber(String number) {
+        char[] d = number.toCharArray();
+        int i = d.length - 1;
+        while (i >= 0 && d[i] == '9') {
+            d[i] = 0;
+            i--;
+        }
+        if (i < 0) return "1" + new String(d);
+        d[i]++;
+        return new String(d);
+    }
+
+    public static String incrementNumberExtended(String number) {
         boolean plus = true;
         StringBuilder sb = new StringBuilder();
         for (int i = number.length() - 1; i >= 0; i--) {
