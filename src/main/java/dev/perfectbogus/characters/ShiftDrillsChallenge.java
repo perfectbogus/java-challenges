@@ -225,7 +225,14 @@ public class ShiftDrillsChallenge {
     //          "aA!" -> only index 0 is 1 (the uppercase A is ignored)
     // ---------------------------------------------------------------
     public static int[] letterCounts(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int[] counts = new int[26];
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                counts[c - 'a']++;
+            }
+        }
+        return counts;
     }
 
     // ---------------------------------------------------------------
