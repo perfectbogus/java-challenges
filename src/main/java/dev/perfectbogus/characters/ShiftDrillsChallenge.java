@@ -1,6 +1,8 @@
 package dev.perfectbogus.characters;
 
 import java.util.Arrays;
+import java.util.PriorityQueue;
+import java.util.stream.Collectors;
 
 /**
  * 15 easy challenges about shifting characters with arithmetic.
@@ -244,7 +246,15 @@ public class ShiftDrillsChallenge {
     //          ""       -> ""
     // ---------------------------------------------------------------
     public static String sortLetters(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        PriorityQueue<Character> letters = new PriorityQueue<>();
+        for (char c : text.toCharArray()) {
+            letters.add(c);
+        }
+        StringBuilder sb = new StringBuilder();
+        while (!letters.isEmpty()) {
+            sb.append(letters.poll());
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
