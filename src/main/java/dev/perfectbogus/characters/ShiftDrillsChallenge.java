@@ -308,7 +308,12 @@ public class ShiftDrillsChallenge {
     //          ("abc", "xyz") -> 9
     // ---------------------------------------------------------------
     public static int circularDistance(String a, String b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int total = 0;
+        for (int i = 0; i < a.length(); i++) {
+            int d = Math.abs(a.charAt(i) - b.charAt(i));
+            total += Math.min(d, 26 - d);
+        }
+        return total;
     }
 
     // ---------------------------------------------------------------
