@@ -246,6 +246,20 @@ public class ShiftDrillsChallenge {
     //          ""       -> ""
     // ---------------------------------------------------------------
     public static String sortLetters(String text) {
+        int[] counts = new int[26];
+        for (int i = 0; i < text.length(); i++) {
+            counts[text.charAt(i) - 'a']++;
+        }
+        StringBuilder sb = new StringBuilder(text.length());
+        for (int k = 0; k < 26; k++) {
+            for (int c = 0; c < counts[k]; c++) {
+                sb.append((char) ('a' + k));
+            }
+        }
+        return sb.toString();
+    }
+
+    public static String sortLettersExtended(String text) {
         PriorityQueue<Character> letters = new PriorityQueue<>();
         for (char c : text.toCharArray()) {
             letters.add(c);
@@ -266,7 +280,19 @@ public class ShiftDrillsChallenge {
     //          "Hello world"                                  -> false
     // ---------------------------------------------------------------
     public static boolean isPangram(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int[] letters = new int[26];
+        for (char c : text.toCharArray()) {
+            if (c >= 'a' && c <= 'z') {
+                letters[c - 'a']++;
+            }
+            if (c >= 'A' && c <= 'Z') {
+                letters[c - 'A']++;
+            }
+        }
+        for (int count : letters) {
+            if (count == 0) return false;
+        }
+        return true;
     }
 
     // ---------------------------------------------------------------
