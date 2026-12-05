@@ -706,6 +706,16 @@ class ShiftDrillsChallengeTest {
         }
 
         @Test
+        void testExampleExtended() {
+            assertEquals("aaabnn", ShiftDrillsChallenge.sortLettersExtended("banana"));
+        }
+
+        @Test
+        void testEmptyExtended() {
+            assertEquals("", ShiftDrillsChallenge.sortLettersExtended(""));
+        }
+
+        @Test
         void testSingle() {
             assertEquals("q", ShiftDrillsChallenge.sortLetters("q"));
         }
