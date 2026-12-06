@@ -412,6 +412,21 @@ public class ShiftDrillsChallenge {
     //          ("a1 B2", -1) -> "z0 A1"
     // ---------------------------------------------------------------
     public static String shiftAll(String text, int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int letters = Math.floorMod(n, 26);
+        int digits = Math.floorMod(n, 10);
+        StringBuilder sb = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 'a' && c <= 'z') {
+                sb.append((char) ('a' + (c - 'a' + letters) % 26));
+            } else if (c >= 'A' && c <= 'Z') {
+                sb.append((char) ('A' + (c - 'A' + letters) % 26));
+            } else if (c >= '0' && c <= '9') {
+                sb.append((char) ('0' + (c - '0' + digits) % 10));
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 }
