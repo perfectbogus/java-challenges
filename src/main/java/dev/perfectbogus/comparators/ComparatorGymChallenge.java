@@ -107,7 +107,11 @@ public class ComparatorGymChallenge {
     //          -> cy, ana, dan, bob
     // ---------------------------------------------------------------
     public static List<CpPerson> sortPeople(List<CpPerson> people) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return people.stream()
+                .sorted(Comparator.comparing(CpPerson::city, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(CpPerson::age, Comparator.reverseOrder())
+                        .thenComparing(CpPerson::name))
+                .toList();
     }
 
     // ---------------------------------------------------------------
