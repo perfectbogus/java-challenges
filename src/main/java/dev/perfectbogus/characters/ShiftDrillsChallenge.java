@@ -360,7 +360,24 @@ public class ShiftDrillsChallenge {
     //          "a b"    -> "b c"
     // ---------------------------------------------------------------
     public static String shiftWordsByLength(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < text.length()) {
+            if (text.charAt(i) == ' ') {
+                sb.append(' ');
+                i++;
+                continue;
+            }
+            int j = i;
+            while (j < text.length() && text.charAt(j) != ' ') j++;
+            int len = j -i;
+            for (int k = i; k < j; k++) {
+                char c = text.charAt(k);
+                sb.append((char) ('a' + (c - 'a' + len) % 26));
+            }
+            i = j;
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
