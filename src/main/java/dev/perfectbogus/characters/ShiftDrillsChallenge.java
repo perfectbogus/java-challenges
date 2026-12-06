@@ -391,7 +391,15 @@ public class ShiftDrillsChallenge {
     //          "xyz"   -> "yzb"
     // ---------------------------------------------------------------
     public static String nextConsonants(String text) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            do {
+                c = (c == 'z') ? 'a' : (char) (c + 1);
+            } while ("aeiou".indexOf(c) >= 0);
+            sb.append(c);
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
