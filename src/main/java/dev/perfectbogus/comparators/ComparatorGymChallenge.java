@@ -65,6 +65,23 @@ public class ComparatorGymChallenge {
     // ---------------------------------------------------------------
     public static List<Integer> sortByDigitSum(List<Integer> numbers) {
         return numbers.stream()
+                .sorted(Comparator.comparingInt(ComparatorGymChallenge::digitSum)
+                        .thenComparingInt(n -> n))
+                .toList();
+    }
+
+    private static int digitSum(int n) {
+        long v = Math.abs((long) n);
+        int sum = 0;
+        while (v > 0) {
+            sum += (int) (v % 10);
+            v /= 10;
+        }
+        return sum;
+    }
+
+    public static List<Integer> sortByDigitSumExtended(List<Integer> numbers) {
+        return numbers.stream()
                 .sorted(Comparator.comparingLong(ComparatorGymChallenge::sumDigits)
                         .thenComparing(Integer::compareTo))
                 .toList();
