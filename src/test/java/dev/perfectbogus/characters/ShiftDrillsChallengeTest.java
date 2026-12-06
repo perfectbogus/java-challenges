@@ -955,6 +955,19 @@ class ShiftDrillsChallengeTest {
         }
 
         @Test
+        void testExamplesExtended() {
+            assertEquals("xyzab", ShiftDrillsChallenge.lettersFromExtended('x', 5));
+            assertEquals("YZAB", ShiftDrillsChallenge.lettersFromExtended('Y', 4));
+            assertEquals("", ShiftDrillsChallenge.lettersFromExtended('m', 0));
+        }
+
+        @Test
+        void testOneLetterExtended() {
+            assertEquals("q", ShiftDrillsChallenge.lettersFromExtended('q', 1));
+            assertEquals("Q", ShiftDrillsChallenge.lettersFromExtended('Q', 1));
+        }
+
+        @Test
         void testNoWrap() {
             assertEquals("abcde", ShiftDrillsChallenge.lettersFrom('a', 5));
             assertEquals("MNOP", ShiftDrillsChallenge.lettersFrom('M', 4));
