@@ -39,7 +39,19 @@ public class ComparatorGymChallenge {
     //          (0, 3, 2, 1 and 4 vowels)
     // ---------------------------------------------------------------
     public static List<String> sortByVowelCount(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return words.stream()
+                .sorted(Comparator.comparingInt(ComparatorGymChallenge::countVowels)
+                        .thenComparing(String::compareTo))
+                .toList();
+    }
+
+    private static int countVowels(String word) {
+        final String vowels = "aeiouAEIOU";
+        int count = 0;
+        for (char c : word.toCharArray()) {
+            if (vowels.indexOf(c) != -1) count++;
+        }
+        return count;
     }
 
     // ---------------------------------------------------------------
