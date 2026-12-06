@@ -327,7 +327,17 @@ public class ShiftDrillsChallenge {
     //          ('m', 0) -> ""
     // ---------------------------------------------------------------
     public static String lettersFrom(char start, int count) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            int c = 0;
+            if (start >= 'a' && start <= 'z') {
+                c = 'a' + (start - 'a' + i) % 26;
+            } else if (start >= 'A' && start <= 'Z'){
+                c = 'A' + (start - 'A' + i) % 26;
+            }
+            sb.append((char)c);
+        }
+        return sb.toString();
     }
 
     // ---------------------------------------------------------------
