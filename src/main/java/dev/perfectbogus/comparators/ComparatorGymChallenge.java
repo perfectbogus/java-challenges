@@ -64,9 +64,19 @@ public class ComparatorGymChallenge {
     //          (sums 1, 3, 3, 3, 3, 10)
     // ---------------------------------------------------------------
     public static List<Integer> sortByDigitSum(List<Integer> numbers) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return numbers.stream()
+                .sorted(Comparator.comparingInt(ComparatorGymChallenge::sumDigits))
+                .toList();
     }
 
+    private static int sumDigits(int number) {
+        final String n = String.valueOf(Math.abs(number));
+        int sum = 0;
+        for (char c : n.toCharArray()) {
+            sum += c - '0';
+        }
+        return sum;
+    }
     // ---------------------------------------------------------------
     // Challenge 4: sortPeople
     // Sort the people by:
