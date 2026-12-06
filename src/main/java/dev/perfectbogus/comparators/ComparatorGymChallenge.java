@@ -136,7 +136,11 @@ public class ComparatorGymChallenge {
     // Example: {a=2, b=5, c=2, d=9} -> [d, b, a, c]
     // ---------------------------------------------------------------
     public static List<String> sortKeysByValue(Map<String, Integer> map) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Comparator<Map.Entry<String, Integer>> byValueDesc = Map.Entry.<String, Integer>comparingByValue().reversed();
+        return map.entrySet().stream()
+                .sorted(byValueDesc.thenComparing(Map.Entry.comparingByKey()))
+                .map(Map.Entry::getKey)
+                .toList();
     }
 
     // ---------------------------------------------------------------
