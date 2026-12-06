@@ -131,7 +131,7 @@ public class ShiftDrillsChallenge {
         char[] d = number.toCharArray();
         int i = d.length - 1;
         while (i >= 0 && d[i] == '9') {
-            d[i] = 0;
+            d[i] = '0';
             i--;
         }
         if (i < 0) return "1" + new String(d);
