@@ -122,7 +122,10 @@ public class ComparatorGymChallenge {
     // Example: [bb, null, a, Ab, null, c] -> [a, c, Ab, bb, null, null]
     // ---------------------------------------------------------------
     public static List<String> sortNullsLast(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return words.stream()
+                .sorted(Comparator.nullsLast(Comparator.comparingInt(String::length)
+                        .thenComparing(w -> w)))
+                .toList();
     }
 
     // ---------------------------------------------------------------
