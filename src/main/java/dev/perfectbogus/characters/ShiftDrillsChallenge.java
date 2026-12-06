@@ -328,6 +328,15 @@ public class ShiftDrillsChallenge {
     // ---------------------------------------------------------------
     public static String lettersFrom(char start, int count) {
         StringBuilder sb = new StringBuilder();
+        char base = start >= 'a' ? 'a' : 'A';
+        for (int i = 0; i < count; i++) {
+            sb.append((char)(base + (start - base + i) % 26));
+        }
+        return sb.toString();
+    }
+
+    public static String lettersFromExtended(char start, int count) {
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < count; i++) {
             int c = 0;
             if (start >= 'a' && start <= 'z') {
