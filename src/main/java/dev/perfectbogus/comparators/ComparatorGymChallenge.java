@@ -65,13 +65,14 @@ public class ComparatorGymChallenge {
     // ---------------------------------------------------------------
     public static List<Integer> sortByDigitSum(List<Integer> numbers) {
         return numbers.stream()
-                .sorted(Comparator.comparingInt(ComparatorGymChallenge::sumDigits))
+                .sorted(Comparator.comparingLong(ComparatorGymChallenge::sumDigits)
+                        .thenComparing(Integer::compareTo))
                 .toList();
     }
 
-    private static int sumDigits(int number) {
-        final String n = String.valueOf(Math.abs(number));
-        int sum = 0;
+    private static long sumDigits(int number) {
+        final String n = String.valueOf(Math.abs((long)number));
+        long sum = 0;
         for (char c : n.toCharArray()) {
             sum += c - '0';
         }
