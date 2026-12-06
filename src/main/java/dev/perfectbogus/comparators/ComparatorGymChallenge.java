@@ -26,7 +26,7 @@ public class ComparatorGymChallenge {
     // Example: [bat, apple, cab, kite] -> [cab, apple, kite, bat]
     // ---------------------------------------------------------------
     public static List<String> sortByLastLetter(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return words.stream().sorted(Comparator.comparing(s -> s.charAt(s.length() - 1))).toList();
     }
 
     // ---------------------------------------------------------------
