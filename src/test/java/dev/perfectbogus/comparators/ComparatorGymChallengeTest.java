@@ -230,6 +230,17 @@ class ComparatorGymChallengeTest {
         }
 
         @Test
+        void testExampleExtended() {
+            assertEquals(ints(100, -3, 3, 12, 21, 19),
+                    ComparatorGymChallenge.sortByDigitSumExtended(ints(19, 3, 12, 21, -3, 100)));
+        }
+
+        @Test
+        void testEmptyExtended() {
+            assertEquals(ints(), ComparatorGymChallenge.sortByDigitSumExtended(ints()));
+        }
+
+        @Test
         void testSingle() {
             assertEquals(ints(7), ComparatorGymChallenge.sortByDigitSum(ints(7)));
         }
