@@ -1,8 +1,10 @@
 package dev.perfectbogus.comparators;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 record CpPerson(String name, int age, String city) {}
 
@@ -153,7 +155,16 @@ public class ComparatorGymChallenge {
     //          (values at those indexes: 10, 10, 20, 30)
     // ---------------------------------------------------------------
     public static int[] argsort(int[] values) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Integer[] idx = new Integer[values.length];
+        for (int i = 0; i < idx.length; i++) {
+            idx[i] = i;
+        }
+        Arrays.sort(idx, Comparator.comparingInt(x -> values[x]));
+        int[] result = new int[idx.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = idx[i];
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------
