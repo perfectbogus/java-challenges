@@ -173,6 +173,19 @@ public class ComparatorGymChallenge {
     //          ([5, 1], 0)             -> []
     // ---------------------------------------------------------------
     public static List<Integer> topK(List<Integer> numbers, int k) {
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        for (int x : numbers) {
+            q.add(x);
+            if (q.size() > k) {
+                q.poll();
+            }
+        }
+        List<Integer> res = new ArrayList<>(q);
+        res.sort(Comparator.reverseOrder());
+        return res;
+    }
+
+    public static List<Integer> topKMaxHeap(List<Integer> numbers, int k) {
         PriorityQueue<Integer> q = new PriorityQueue<>(Comparator.reverseOrder());
         q.addAll(numbers);
         List<Integer> res = new ArrayList<>();
