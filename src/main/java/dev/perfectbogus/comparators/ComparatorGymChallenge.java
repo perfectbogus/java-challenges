@@ -206,7 +206,19 @@ public class ComparatorGymChallenge {
     //          -> [1,-4,4,9,-9]
     // ---------------------------------------------------------------
     public static List<Integer> mergeSorted(List<Integer> a, List<Integer> b, Comparator<Integer> order) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<Integer> result = new ArrayList<>(a.size() + b.size());
+        int i = 0;
+        int j = 0;
+        while (i < a.size() && j < b.size()) {
+            if (order.compare(b.get(j), a.get(i)) < 0) {
+                result.add(b.get(j++));
+            } else {
+                result.add(a.get(i++));
+            }
+        }
+        while (i < a.size()) result.add(a.get(i++));
+        while (j < b.size()) result.add(b.get(j++));
+        return result;
     }
 
     // ---------------------------------------------------------------
