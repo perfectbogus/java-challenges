@@ -1,9 +1,6 @@
 package dev.perfectbogus.comparators;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.IntStream;
 
 record CpPerson(String name, int age, String city) {}
@@ -176,7 +173,13 @@ public class ComparatorGymChallenge {
     //          ([5, 1], 0)             -> []
     // ---------------------------------------------------------------
     public static List<Integer> topK(List<Integer> numbers, int k) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        PriorityQueue<Integer> q = new PriorityQueue<>(Comparator.reverseOrder());
+        q.addAll(numbers);
+        List<Integer> res = new ArrayList<>();
+        for (int i = 0; i < k; i++) {
+            res.add(q.poll());
+        }
+        return res;
     }
 
     // ---------------------------------------------------------------
