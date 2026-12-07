@@ -232,7 +232,16 @@ public class ComparatorGymChallenge {
     //          ([1,-4,9], 4, order by absolute value)     -> [1,-4,4,9]
     // ---------------------------------------------------------------
     public static List<Integer> insertSorted(List<Integer> sorted, int value, Comparator<Integer> order) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<Integer> res = new ArrayList<>(sorted.size() + 1);
+        int i = 0;
+        while (i < sorted.size() && order.compare(sorted.get(i), value) <= 0) {
+            res.add(sorted.get(i++));
+        }
+        res.add(value);
+        while (i < sorted.size()) {
+            res.add(sorted.get(i++));
+        }
+        return res;
     }
 
     // ---------------------------------------------------------------
