@@ -1044,6 +1044,17 @@ class ComparatorGymChallengeTest {
         }
 
         @Test
+        void testExampleExtended() {
+            assertEquals(words("c", "cc"),
+                    ComparatorGymChallenge.shortestAndLongestExtended(words("bb", "aa", "c", "d", "cc")));
+        }
+
+        @Test
+        void testSingleWordExtended() {
+            assertEquals(words("hello", "hello"), ComparatorGymChallenge.shortestAndLongestExtended(words("hello")));
+        }
+
+        @Test
         void testShortestAndLongest() {
             assertEquals(words("fig", "banana"),
                     ComparatorGymChallenge.shortestAndLongest(words("apple", "fig", "banana", "kiwi")));
