@@ -1,5 +1,6 @@
 package dev.perfectbogus.comparators;
 
+import java.sql.Array;
 import java.util.*;
 import java.util.stream.IntStream;
 
@@ -253,8 +254,13 @@ public class ComparatorGymChallenge {
     //
     // Example: [bb, aa, c, d, cc] -> [c, cc]
     // ---------------------------------------------------------------
-    public static List<String> shortestAndLongest(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public static List<String> shortestAndLongestExtended(List<String> words) {
+        String min = words.stream().min(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())).get();
+        String max = words.stream().max(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())).get();
+        List<String> res = new ArrayList<>();
+        res.add(min);
+        res.add(max);
+        return res;
     }
 
     // ---------------------------------------------------------------
