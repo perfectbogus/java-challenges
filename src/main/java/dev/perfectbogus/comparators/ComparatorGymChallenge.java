@@ -361,6 +361,6 @@ public class ComparatorGymChallenge {
     // Example: sorting [bb, a, c, ab, zz] with it -> [c, a, zz, bb, ab]
     // ---------------------------------------------------------------
     public static Comparator<String> lengthThenReverseAlphabetical() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder());
     }
 }
