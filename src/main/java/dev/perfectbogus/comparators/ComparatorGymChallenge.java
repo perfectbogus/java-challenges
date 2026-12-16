@@ -276,7 +276,12 @@ public class ComparatorGymChallenge {
     // Example: [bb, a, cc, dd, e, fff] -> [a, bb, fff]
     // ---------------------------------------------------------------
     public static List<String> oneWordPerLength(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<String> sorted = words.stream().sorted(Comparator.comparingInt(String::length)).toList();
+        Map<Integer, String> map = new LinkedHashMap<>();
+        for (String s : sorted) {
+            map.putIfAbsent(s.length(), s);
+        }
+        return new ArrayList<>(map.values());
     }
 
     // ---------------------------------------------------------------
