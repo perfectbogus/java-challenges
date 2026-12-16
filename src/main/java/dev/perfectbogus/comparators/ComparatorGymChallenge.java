@@ -336,7 +336,21 @@ public class ComparatorGymChallenge {
     // Example: [50, 80, 80, 60] -> [4, 1, 1, 3]
     // ---------------------------------------------------------------
     public static int[] rankScores(int[] scores) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int n = scores.length;
+        int[] sorted = scores.clone();
+        Arrays.sort(sorted);
+        int[] ranks = new int[n];
+        for (int i = 0; i < n; i++) {
+            int lo = 0;
+            int hi = n;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (sorted[mid] <= scores[i]) lo = mid + 1;
+                else hi = mid;
+            }
+            ranks[i] = n - lo + 1;
+        }
+        return ranks;
     }
 
     // ---------------------------------------------------------------
