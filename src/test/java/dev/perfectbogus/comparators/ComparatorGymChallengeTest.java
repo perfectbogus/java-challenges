@@ -1134,6 +1134,17 @@ class ComparatorGymChallengeTest {
         }
 
         @Test
+        void testExampleExtended() {
+            assertEquals(words("a", "bb", "fff"),
+                    ComparatorGymChallenge.oneWordPerLengthExtended(words("bb", "a", "cc", "dd", "e", "fff")));
+        }
+
+        @Test
+        void testEmptyExtended() {
+            assertEquals(words(), ComparatorGymChallenge.oneWordPerLengthExtended(words()));
+        }
+
+        @Test
         void testSingle() {
             assertEquals(words("hello"), ComparatorGymChallenge.oneWordPerLength(words("hello")));
         }

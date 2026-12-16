@@ -276,6 +276,14 @@ public class ComparatorGymChallenge {
     // Example: [bb, a, cc, dd, e, fff] -> [a, bb, fff]
     // ---------------------------------------------------------------
     public static List<String> oneWordPerLength(List<String> words) {
+        TreeMap<Integer, String> byLength = new TreeMap<>();
+        for (String s : words) {
+            byLength.putIfAbsent(s.length(), s);
+        }
+        return new ArrayList<>(byLength.values());
+    }
+
+    public static List<String> oneWordPerLengthExtended(List<String> words) {
         List<String> sorted = words.stream().sorted(Comparator.comparingInt(String::length)).toList();
         Map<Integer, String> map = new LinkedHashMap<>();
         for (String s : sorted) {
