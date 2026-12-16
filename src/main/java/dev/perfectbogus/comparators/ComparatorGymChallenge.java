@@ -2,6 +2,8 @@ package dev.perfectbogus.comparators;
 
 import java.sql.Array;
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 record CpPerson(String name, int age, String city) {}
@@ -301,7 +303,15 @@ public class ComparatorGymChallenge {
     //          [x, y, x, y, z]    -> [x, y, z]
     // ---------------------------------------------------------------
     public static List<String> sortByFrequency(List<String> words) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Map<String, Long> freq = words.stream().collect(Collectors.groupingBy(
+                Function.identity(),
+                Collectors.counting()
+        ));
+        return words.stream()
+                .distinct()
+                .sorted(Comparator.comparing((String s) -> freq.get(s), Comparator.reverseOrder())
+                        .thenComparing(Comparator.naturalOrder()))
+                .toList();
     }
 
     // ---------------------------------------------------------------
