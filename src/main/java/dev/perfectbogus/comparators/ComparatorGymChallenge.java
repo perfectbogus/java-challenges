@@ -302,7 +302,7 @@ public class ComparatorGymChallenge {
     // Example: [b, a, b, c, a, b] -> [b, a, c]
     //          [x, y, x, y, z]    -> [x, y, z]
     // ---------------------------------------------------------------
-    public static List<String> sortByFrequency(List<String> words) {
+    public static List<String> sortByFrequencyExtended(List<String> words) {
         Map<String, Long> freq = words.stream().collect(Collectors.groupingBy(
                 Function.identity(),
                 Collectors.counting()
@@ -312,6 +312,17 @@ public class ComparatorGymChallenge {
                 .sorted(Comparator.comparing((String s) -> freq.get(s), Comparator.reverseOrder())
                         .thenComparing(Comparator.naturalOrder()))
                 .toList();
+    }
+
+    public static List<String> sortByFrequency(List<String> words) {
+        Map<String, Long> freq = words.stream().collect(Collectors.groupingBy(
+                Function.identity(),
+                Collectors.counting()
+        ));
+        List<String> result = new ArrayList<>(freq.keySet());
+        result.sort(Comparator.comparing((String s) -> freq.get(s), Comparator.reverseOrder())
+                .thenComparing(Comparator.naturalOrder()));
+        return result;
     }
 
     // ---------------------------------------------------------------
