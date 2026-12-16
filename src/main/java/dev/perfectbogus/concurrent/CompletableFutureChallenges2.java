@@ -58,28 +58,33 @@ public class CompletableFutureChallenges2 {
     // → call .get() on the ORIGINAL CF to wait
     //   (catch ExecutionException for the error case!)
     // ─────────────────────────────────────────────────────────────
-    public static String challenge2(int n, int d)
-            throws InterruptedException {
-        // TODO — AtomicReference<String> ref = new AtomicReference<>()
-        //        CompletableFuture<Integer> cf = supplyAsync(n/d)
-        //        cf.whenComplete((res,ex) -> ref.set(ex!=null ? "FAILURE:..." : "SUCCESS:..."))
-        //        try { cf.get() } catch (ExecutionException e) { /* expected */ }
-        //        return ref.get()
-        AtomicReference<String> ref = new AtomicReference<>();
+    public static String challenge2(int n, int d) throws InterruptedException {
+        AtomicReference<String> outcome = new AtomicReference<>();
+        CountDownLatch observed = new CountDownLatch(1);
 
-        CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> n/d);
-        cf.whenComplete((res, ex) ->
-                ref.set(ex!=null
-                        ? "FAILURE:" + ex.getCause().getMessage()
-                        : "SUCCESS:" + res)
-        );
+        CompletableFuture<Integer> originalFuture = CompletableFuture.supplyAsync(() -> n / d);
+
+        originalFuture.whenComplete((result, ex) -> {
+            try {
+                if (ex == null) {
+                    outcome.set("SUCCESS:" + result);
+                } else {
+                    Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
+                    outcome.set("FAILURE:" + cause.getMessage());
+                }
+            } finally {
+                observed.countDown();
+            }
+        });
 
         try {
-            cf.get();
+            originalFuture.get();
         } catch (ExecutionException e) {
+            // Expected when d == 0
         }
 
-        return ref.get();
+        observed.await();
+        return outcome.get();
     }
 
     // ─────────────────────────────────────────────────────────────
