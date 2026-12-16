@@ -106,6 +106,7 @@ public class CharShiftChallenge {
     // (100, 10)         -> "100"
     // (255, 8)          -> "377"
     public static String toBase(int n, int base) {
+        if (n == 0) return "0";
         StringBuilder sb = new StringBuilder();
         while (n > 0) {
             int digit = n % base;
@@ -115,7 +116,7 @@ public class CharShiftChallenge {
             sb.append(c);
             n /= base;
         }
-        return sb.toString();
+        return sb.reverse().toString();
     }
 
     public static String toBaseSimplified(int n, int base) {
