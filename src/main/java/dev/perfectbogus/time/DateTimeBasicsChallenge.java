@@ -8,6 +8,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
 
@@ -62,7 +63,7 @@ public class DateTimeBasicsChallenge {
     //          (2024-03-01, 2024-02-28) -> -2
     // ---------------------------------------------------------------
     public static long daysBetween(LocalDate from, LocalDate to) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return ChronoUnit.DAYS.between(from, to);
     }
 
     // ---------------------------------------------------------------
