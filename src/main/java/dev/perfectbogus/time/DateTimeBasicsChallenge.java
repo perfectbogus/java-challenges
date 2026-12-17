@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * 15 easy challenges to get familiar with the java.time API
@@ -45,8 +46,11 @@ public class DateTimeBasicsChallenge {
     // Example: 2024-03-15 -> "Friday, 15 March 2024"
     //          2024-01-01 -> "Monday, 1 January 2024"
     // ---------------------------------------------------------------
+    private static final DateTimeFormatter PRINTER =
+            DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.ENGLISH);
+
     public static String formatDate(LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return date.format(PRINTER);
     }
 
     // ---------------------------------------------------------------
