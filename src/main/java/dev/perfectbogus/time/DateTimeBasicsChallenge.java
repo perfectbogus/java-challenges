@@ -102,7 +102,11 @@ public class DateTimeBasicsChallenge {
     //          (born 2000-02-29, today 2023-02-01) -> 27   (28 Feb 2023)
     // ---------------------------------------------------------------
     public static long daysUntilBirthday(LocalDate birthDate, LocalDate today) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        LocalDate next = birthDate.withYear(today.getYear());
+        if (next.isBefore(today)) {
+            next = birthDate.withYear(today.getYear() + 1);
+        }
+        return ChronoUnit.DAYS.between(today, next);
     }
 
     // ---------------------------------------------------------------
