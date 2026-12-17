@@ -78,7 +78,16 @@ public class DateTimeBasicsChallenge {
     //          Monday 2024-03-18 + 5 -> Monday 2024-03-25
     // ---------------------------------------------------------------
     public static LocalDate plusWorkingDays(LocalDate start, int days) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        LocalDate date = start;
+        int left = days;
+        while (left > 0) {
+            date = date.plusDays(1);
+            DayOfWeek day = date.getDayOfWeek();
+            if (day != DayOfWeek.SATURDAY && day != DayOfWeek.SUNDAY) {
+                left--;
+            }
+        }
+        return date;
     }
 
     // ---------------------------------------------------------------
