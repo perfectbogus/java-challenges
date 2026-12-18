@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Locale;
 
@@ -118,7 +119,7 @@ public class DateTimeBasicsChallenge {
     //          (2024, 12) -> 2024-12-31
     // ---------------------------------------------------------------
     public static LocalDate lastDayOfMonth(int year, int month) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return LocalDate.of(year, month, 1).with(TemporalAdjusters.lastDayOfMonth());
     }
 
     // ---------------------------------------------------------------
