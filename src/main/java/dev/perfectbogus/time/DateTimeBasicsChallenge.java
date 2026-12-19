@@ -1,10 +1,6 @@
 package dev.perfectbogus.time;
 
-import java.time.DayOfWeek;
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
@@ -132,7 +128,7 @@ public class DateTimeBasicsChallenge {
     //          (2000-06-15, 2024-06-15) -> 24
     // ---------------------------------------------------------------
     public static int ageInYears(LocalDate birth, LocalDate today) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Period.between(birth, today).getYears();
     }
 
     // ---------------------------------------------------------------
