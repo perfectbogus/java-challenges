@@ -140,7 +140,7 @@ public class DateTimeBasicsChallenge {
     //          (Friday 2024-03-15, FRIDAY) -> 2024-03-22
     // ---------------------------------------------------------------
     public static LocalDate nextWeekday(LocalDate date, DayOfWeek day) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return date.with(TemporalAdjusters.next(day));
     }
 
     // ---------------------------------------------------------------
